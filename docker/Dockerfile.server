@@ -1,0 +1,31 @@
+# Multi-stage build for JCacheDB standalone TCP server
+FROM eclipse-temurin:21-jdk-alpine AS build
+WORKDIR /app
+
+COPY pom.xml .
+COPY jcachedb-core jcachedb-core
+COPY jcachedb-protocol jcachedb-protocol
+COPY jcachedb-persistence jcachedb-persistence
+COPY jcachedb-replication jcachedb-replication
+COPY jcachedb-monitoring jcachedb-monitoring
+COPY jcachedb-server jcachedb-server
+COPY jcachedb-client jcachedb-client
+COPY jcachedb-cli jcachedb-cli
+
+RUN apk add --no-cache maven && mvn -B -DskipTests package
+
+FROM eclipse-temurin:21-jre-alpine AS runtime
+RUN addgroup -S jcachedb && adduser -S jcachedb -G jcachedb
+WORKDIR /opt/jcachedb
+
+COPY --from=build /app/jcachedb-server/target/*.jar ./app/
+COPY --from=build /app/jcachedb-core/target/*.jar ./libs/
+COPY config/jcachedb.properties ./config/jcachedb.properties
+
+RUN mkdir -p /data && chown -R jcachedb:jcachedb /opt/jcachedb /data
+USER jcachedb
+
+EXPOSE 7379
+VOLUME ["/data"]
+
+ENTRYPOINT ["java", "-cp", "/opt/jcachedb/app/*:/opt/jcachedb/libs/*", "io.jcachedb.server.ServerMain", "0.0.0.0", "7379"]

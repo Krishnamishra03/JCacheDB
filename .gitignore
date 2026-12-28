@@ -1,0 +1,43 @@
+# Compiled class files and Maven output
+target/
+*.class
+
+# Log files
+*.log
+logs/
+
+# Data persistence files
+data/
+*.jcdb
+*.aof
+
+# IDE files
+.idea/
+*.iml
+.vscode/
+.classpath
+.project
+.settings/
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Environment & secrets
+.env
+*.pem
+*.key
+*.jks
+*.p12
+
+# Frontend
+node_modules/
+dist/
+.next/
+out/
+.netlify/
+
+# Packaging / generated binaries
+build-stage/
+installers/
+__pycache__/

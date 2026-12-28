@@ -1,0 +1,131 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: #070A0F;
+  color: #F8FAFC;
+  overflow-x: hidden;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.20), transparent),
+    radial-gradient(ellipse 60% 40% at 85% 15%, rgba(34, 211, 238, 0.08), transparent);
+}
+
+.tech-grid {
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.16) 1px, transparent 1px),
+    linear-gradient(to right, rgba(36, 48, 65, 0.22) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(36, 48, 65, 0.22) 1px, transparent 1px);
+  background-size: 24px 24px, 72px 72px, 72px 72px;
+}
+
+.glass-card {
+  background: linear-gradient(180deg, rgba(21, 29, 42, 0.85) 0%, rgba(12, 17, 27, 0.92) 100%);
+  box-shadow:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.06),
+    0 20px 50px -20px rgba(0, 0, 0, 0.75);
+}
+
+.glow-indigo {
+  box-shadow:
+    0 0 0 1px rgba(99, 102, 241, 0.35),
+    0 12px 40px -10px rgba(99, 102, 241, 0.45);
+}
+
+/* Crisp light theme overrides (no CSS invert distortion) */
+html.light-mode body {
+  background-color: #F4F6FA;
+  color: #0F172A;
+  background-image:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(99, 102, 241, 0.14), transparent),
+    radial-gradient(ellipse 60% 40% at 85% 15%, rgba(6, 182, 212, 0.08), transparent);
+}
+html.light-mode header {
+  background-color: rgba(255, 255, 255, 0.9);
+  border-color: #E2E8F0;
+}
+html.light-mode .glass-card {
+  background: linear-gradient(180deg, #FFFFFF 0%, #F8FAFC 100%);
+  border-color: #CBD5E1;
+  box-shadow: 0 10px 30px -12px rgba(15, 23, 42, 0.12);
+}
+html.light-mode main,
+html.light-mode section,
+html.light-mode footer {
+  background-color: transparent;
+  color: #0F172A;
+}
+html.light-mode .bg-\[\#070A0F\],
+html.light-mode .bg-\[\#0C111B\],
+html.light-mode .bg-\[\#0C111B\]\/90,
+html.light-mode .bg-\[\#0C111B\]\/50,
+html.light-mode .bg-\[\#0C111B\]\/40,
+html.light-mode .bg-\[\#090D14\],
+html.light-mode .bg-\[\#0F1520\],
+html.light-mode .bg-\[\#0B101A\],
+html.light-mode .bg-\[\#111827\],
+html.light-mode .bg-\[\#111827\]\/90,
+html.light-mode .bg-\[\#151D2A\] {
+  background-color: #FFFFFF !important;
+  color: #0F172A;
+}
+html.light-mode .border-\[\#243041\],
+html.light-mode .border-\[\#243041\]\/80,
+html.light-mode .border-\[\#243041\]\/70,
+html.light-mode .border-\[\#243041\]\/60 {
+  border-color: #CBD5E1 !important;
+}
+html.light-mode .text-\[\#F8FAFC\],
+html.light-mode .text-\[\#E2E8F0\],
+html.light-mode .text-\[\#CBD5E1\] {
+  color: #0F172A !important;
+}
+html.light-mode .text-\[\#94A3B8\],
+html.light-mode .text-\[\#64748B\] {
+  color: #475569 !important;
+}
+html.light-mode pre,
+html.light-mode input {
+  background-color: #F1F5F9 !important;
+  color: #0F172A !important;
+  border-color: #CBD5E1 !important;
+}
+html.light-mode .engine-layer {
+  background: linear-gradient(90deg, #EEF2FF 0%, #FFFFFF 50%, #ECFEFF 100%) !important;
+  border-color: #818CF8 !important;
+}
+html.light-mode .pkt-set {
+  background-color: #EEF2FF !important;
+  border-color: #6366F1 !important;
+  color: #3730A3 !important;
+}
+html.light-mode .pkt-get {
+  background-color: #ECFEFF !important;
+  border-color: #06B6D4 !important;
+  color: #0E7490 !important;
+}
+html.light-mode .text-\[\#22C55E\] {
+  color: #15803D !important;
+}
+html.light-mode .text-\[\#A5B4FC\] {
+  color: #4338CA !important;
+}
+html.light-mode .text-\[\#22D3EE\] {
+  color: #0E7490 !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
